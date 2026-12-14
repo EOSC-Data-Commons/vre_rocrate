@@ -1,4 +1,4 @@
-# 6. Validation and security
+# Validation and migration
 
 Validation is layered: JSON syntax, RO-Crate 1.1 structure, JSON-LD expansion, local application constraints and platform-specific dispatch checks. JSON Schema can validate serialisation; SHACL or graph-aware code is needed for relationships and cross-entity constraints. This draft specifies checks but does not ship a normative validator.
 
@@ -25,3 +25,18 @@ The dispatcher MUST treat all crate metadata and tool configuration as untrusted
 ## Acceptance tests
 
 Positive cases: service with file and scalar inputs; local notebook without inputs; remote workflow with one file; VIP with three independent inputs; completed run with output; failed run without output. Negative cases: missing required value, unresolved parameter reference, repeated value on single-valued parameter, unknown adapter, invalid relative path, missing original request identifier, inconsistent timestamps and secret-bearing metadata. Test migration separately from revised profile validation.
+
+## Legacy compatibility
+
+| Existing convention | Revised convention |
+|---|---|
+| `required` | `valueRequired` |
+| Launch value stored in `defaultValue` | File/PropertyValue linked using `exampleOfWork` |
+| File name equals native parameter key | Actual filename, explicit binding |
+| Disconnected source dataset | Root mentions dataset; dataset hasPart selected files |
+| Fixed `#tool-metadata` entity | Explicit `edc:toolMetadata` reference |
+| All tools typed as workflow | Appropriate software/service/workflow types |
+| Service in root hasPart | Service contextual via mainEntity |
+| No run action | Separate derived run crate |
+
+During migration, legacy `defaultValue` can be interpreted as a supplied value only in a documented legacy mode. Its intent cannot be inferred in general. Revised bindings take precedence; conflicting legacy values MUST be reported. If both required flags exist and disagree, reject the request. Name matching may be used only as an explicit legacy fallback when unambiguous. OSCAR and CernBox examples do not contain enough information to infer every file binding; require an adapter mapping or producer correction. Do not manufacture a parameter for a file merely because it appears in hasPart.

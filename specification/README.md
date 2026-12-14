@@ -1,21 +1,33 @@
 # EOSC Data Commons — Execution Request and Run RO-Crate
 
-**Version:** 0.1.0-draft · **Status:** proposed application profile, for WP5/WP6 review · **Date:** 2026-12-14
+**Version:** 0.1.0-draft | **Status:** proposed WP5/WP6 application profile
 
-This specification defines a common exchange model between the Request Packager (WP5), Dispatcher (WP6), execution platforms and Metadata Warehouse (WP4). It extends the existing RO-Crate 1.1 representation with explicit parameter bindings and retrospective execution provenance, without replacing the root Dataset or introducing a mandatory request Action.
+The profile defines a common RO-Crate 1.1 exchange format for launching tools and recording execution provenance. It supports deployed services (OSCAR, CernBox, VIP), packaged executables (Jupyter) and remote workflow artifacts (Galaxy).
 
-## Documents
-
-| Document | Scope |
+| Variant | Purpose |
 |---|---|
-| [01 — Scope and conformance](01-scope.md) | Profile boundaries, normative language, standards |
-| [02 — Information model](02-information-model.md) | Full entity dictionary, relationships and Mermaid diagram |
-| [03 — Execution requests](03-execution-request.md) | Tool identification, parameter binding, source data |
-| [04 — Execution provenance](04-execution-provenance.md) | Runs, status, outputs, runtime, lineage |
-| [05 — Vocabulary and context](05-vocabulary.md) | Standard terms and draft extensions |
-| [06 — Validation and security](06-validation.md) | Validation rules and acceptance checks |
-| [07 — Migration and integration](07-migration.md) | Legacy compatibility and component responsibilities |
-| [08 — Worked examples](08-examples.md) | Complete JSON-LD request, successful and failed runs |
-| [09 — References and decisions](09-references.md) | Versioned standards and outstanding decisions |
+| Request | One selected tool, intended runtime and supplied inputs; immutable after submission. |
+| Run | One actual execution attempt, linked to the original request by `isBasedOn`. |
 
-Machine-readable examples are in [`examples/`](examples/). The draft extension namespace is illustrative and must be replaced with an approved persistent namespace before publication. No public project profile URI or formal external profile conformance is asserted by these examples.
+## Specification
+
+- [Information model](schema.md): complete entity dictionary, relationships and JSON-LD context.
+- [Requests and execution provenance](execution.md): binding rules, execution lifecycle and component responsibilities.
+- [Validation and migration](validation.md): acceptance rules, security and legacy compatibility.
+
+## Examples
+
+[Request](examples/request/ro-crate-metadata.json) · [Completed run](examples/completed-run/ro-crate-metadata.json) · [Failed run](examples/failed-run/ro-crate-metadata.json)
+
+Examples contain illustrative URLs and observations, not executable fixtures. MUST, SHOULD and MAY express proposed local obligations. External profile conformance must be validated independently. Detailed step provenance, structured/ordered parameter values and machine-readable validators are outside this revision.
+
+## References
+
+- [RO-Crate 1.1](https://www.researchobject.org/ro-crate/specification/1.1/)
+- [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/)
+- [Bioschemas FormalParameter](https://bioschemas.org/profiles/FormalParameter/1.0-RELEASE) and [ComputationalWorkflow](https://bioschemas.org/profiles/ComputationalWorkflow/)
+- [Process Run Crate 0.5](https://www.researchobject.org/workflow-run-crate/profiles/0.5/process_run_crate/) and [Workflow Run Crate 0.5](https://www.researchobject.org/workflow-run-crate/profiles/0.5/workflow_run_crate/) — RO-Crate 1.1 baseline
+- [Workflow Run vocabulary](https://w3id.org/ro/terms/workflow-run)
+- [EDC execution environment vocabulary](https://github.com/EOSC-Data-Commons/execution-environment)
+
+The draft is inferred from five example crates, not production code. Namespace, adapter mapping, cancellation handling, and external profile eligibility require agreement. Formal validation has not been performed.

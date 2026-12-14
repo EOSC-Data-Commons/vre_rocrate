@@ -1,4 +1,4 @@
-# 2. Information model
+# Information model
 
 `1` means required single value; `?` means zero or one; `*` means zero or more; `+` means one or more. A reference is an object containing `@id`. Every entity MUST have a unique `@id` and an appropriate `@type`. Types may be arrays. Cardinalities below apply per entity unless otherwise stated. Scalar strings are not entity references.
 
@@ -71,3 +71,25 @@ classDiagram
 | License | CreativeWork | `name` text 1; `description` text ? |
 
 A service is contextual, not a file data entity: it remains linked by `mainEntity` but SHOULD NOT appear in `hasPart`. This deliberately corrects the legacy aggregation convention. `File` aliases MediaObject in RO-Crate. A physical file MUST have a relative crate path; an external file MAY have an absolute URI. Source datasets may identify only the known selected members, not an exhaustive inventory.
+
+## JSON-LD context
+
+Use the base context, run vocabulary when needed, and project extensions. The namespace below is illustrative and MUST be replaced with an approved persistent namespace before deployment.
+
+```json
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.1/context",
+    "https://w3id.org/ro/terms/workflow-run/context",
+    {
+      "edc": "https://example.org/edc/terms#",
+      "rawMetadata": {"@id":"edc:rawMetadata","@type":"@json"},
+      "edc:rawMetadata": {"@id":"edc:rawMetadata","@type":"@json"}
+    }
+  ]
+}
+```
+
+`edc:toolMetadata` links a tool to opaque configuration (`edc:rawMetadata`, a JSON literal). `edc:runtimeEnvironment` links an action to the actual runtime. Unprefixed `rawMetadata` is a legacy alias only. Do not remap inherited terms. Verify context expansion before publication.
+
+`additionalType` tokens such as `file` and `string`, `ComputerLanguage.identifier` for adapter selection and `runtimePlatform` as a URL literal are retained compatibility conventions. Declare a versioned project profile on the root only once published; the descriptor continues to declare RO-Crate 1.1.
