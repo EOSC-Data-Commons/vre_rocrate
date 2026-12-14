@@ -83,13 +83,12 @@ Use the base context, run vocabulary when needed, and project extensions. The na
     "https://w3id.org/ro/terms/workflow-run/context",
     {
       "edc": "https://example.org/edc/terms#",
-      "rawMetadata": {"@id":"edc:rawMetadata","@type":"@json"},
       "edc:rawMetadata": {"@id":"edc:rawMetadata","@type":"@json"}
     }
   ]
 }
 ```
 
-`edc:toolMetadata` links a tool to opaque configuration (`edc:rawMetadata`, a JSON literal). `edc:runtimeEnvironment` links an action to the actual runtime. Unprefixed `rawMetadata` is a legacy alias only. Do not remap inherited terms. Verify context expansion before publication.
+`edc:toolMetadata` links a tool to opaque configuration (`edc:rawMetadata`, a JSON literal). `edc:runtimeEnvironment` links an action to the actual runtime. 
 
 `additionalType` tokens such as `file` and `string`, `ComputerLanguage.identifier` for adapter selection and `runtimePlatform` as a URL literal are retained compatibility conventions. Declare a versioned project profile on the root only once published; the descriptor continues to declare RO-Crate 1.1.

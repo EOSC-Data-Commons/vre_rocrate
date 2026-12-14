@@ -4,10 +4,6 @@
     "https://w3id.org/ro/terms/workflow-run/context",
     {
       "edc": "https://example.org/edc/terms#",
-      "rawMetadata": {
-        "@id": "edc:rawMetadata",
-        "@type": "@json"
-      },
       "edc:rawMetadata": {
         "@id": "edc:rawMetadata",
         "@type": "@json"

@@ -54,19 +54,3 @@ flowchart LR
 
 Unknown outcomes remain operational records until verified; cancellation and timeout mappings require agreement. Never fabricate missing observations. Preserve immutable tool versions, checksums and sizes when known. Provenance does not itself guarantee reproducibility. Detailed native provenance may be retained as additional resources. Only declare Process Run or Workflow Run profile conformance after version-specific validation.
 
-## Component responsibilities
-
-```mermaid
-sequenceDiagram
-    participant P as WP5 Request Packager
-    participant D as WP6 Dispatcher
-    participant E as Execution Platform
-    participant W as WP4 Metadata Warehouse
-    P->>D: Immutable request crate
-    D->>E: Validate inputs and submit execution
-    E-->>D: Native ID, observations and results
-    D->>D: Construct derived run crate
-    D->>W: Deposit run crate
-```
-
-WP5 constructs requests; WP6 resolves adapters and normalises provenance; execution platforms supply authoritative observations; WP4 preserves identifiers and lineage. These responsibilities are proposed. Platform API availability must be verified, particularly for interactive sessions and transfers.
