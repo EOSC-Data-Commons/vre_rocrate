@@ -1,0 +1,215 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.1/context",
+    "https://w3id.org/ro/terms/workflow-run/context",
+    {
+      "edc": "https://example.org/edc/terms#",
+      "edc:rawMetadata": {
+        "@id": "edc:rawMetadata",
+        "@type": "@json"
+      }
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "identifier": "https://example.org/edc/runs/001/",
+      "name": "Example completed run",
+      "description": "Illustrative text workflow request",
+      "datePublished": "2026-12-13T10:03:00Z",
+      "license": {
+        "@id": "#license"
+      },
+      "creator": {
+        "@id": "#packager"
+      },
+      "mainEntity": {
+        "@id": "https://example.org/edc/workflow.ga"
+      },
+      "hasPart": [
+        {
+          "@id": "https://example.org/edc/workflow.ga"
+        },
+        {
+          "@id": "https://example.org/edc/data/example.txt"
+        },
+        {
+          "@id": "https://example.org/edc/results/reversed.txt"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "#value-mode"
+        },
+        {
+          "@id": "https://example.org/edc/dataset/001"
+        },
+        {
+          "@id": "#execution"
+        }
+      ],
+      "isBasedOn": {
+        "@id": "https://example.org/edc/requests/001/"
+      }
+    },
+    {
+      "@id": "https://example.org/edc/workflow.ga",
+      "@type": [
+        "File",
+        "SoftwareSourceCode",
+        "ComputationalWorkflow"
+      ],
+      "name": "Illustrative text workflow",
+      "description": "Demonstration workflow",
+      "version": "1.0",
+      "programmingLanguage": {
+        "@id": "#galaxy"
+      },
+      "runtimePlatform": "https://example.org/edc/runtime/",
+      "encodingFormat": "application/json",
+      "input": [
+        {
+          "@id": "#input-text"
+        },
+        {
+          "@id": "#input-mode"
+        }
+      ],
+      "output": [
+        {
+          "@id": "#output-text"
+        }
+      ]
+    },
+    {
+      "@id": "#galaxy",
+      "@type": "ComputerLanguage",
+      "name": "Galaxy",
+      "identifier": "https://galaxyproject.org/",
+      "url": "https://galaxyproject.org/"
+    },
+    {
+      "@id": "#input-text",
+      "@type": "FormalParameter",
+      "name": "text",
+      "additionalType": "file",
+      "valueRequired": true
+    },
+    {
+      "@id": "#input-mode",
+      "@type": "FormalParameter",
+      "name": "mode",
+      "additionalType": "string",
+      "valueRequired": true
+    },
+    {
+      "@id": "#output-text",
+      "@type": "FormalParameter",
+      "name": "reversed",
+      "additionalType": "file"
+    },
+    {
+      "@id": "https://example.org/edc/data/example.txt",
+      "@type": "File",
+      "name": "example.txt",
+      "url": "https://example.org/edc/data/example.txt",
+      "encodingFormat": "text/plain",
+      "exampleOfWork": {
+        "@id": "#input-text"
+      }
+    },
+    {
+      "@id": "#value-mode",
+      "@type": "PropertyValue",
+      "name": "mode",
+      "value": "reverse",
+      "exampleOfWork": {
+        "@id": "#input-mode"
+      }
+    },
+    {
+      "@id": "https://example.org/edc/dataset/001",
+      "@type": "Dataset",
+      "name": "Illustrative source dataset",
+      "hasPart": [
+        {
+          "@id": "https://example.org/edc/data/example.txt"
+        }
+      ]
+    },
+    {
+      "@id": "#packager",
+      "@type": "Organization",
+      "name": "Example Request Packager"
+    },
+    {
+      "@id": "#license",
+      "@type": "CreativeWork",
+      "name": "Unspecified license",
+      "description": "No reuse rights asserted."
+    },
+    {
+      "@id": "https://example.org/edc/requests/001/",
+      "@type": "Dataset",
+      "name": "Original execution request"
+    },
+    {
+      "@id": "#runtime",
+      "@type": "SoftwareApplication",
+      "name": "Illustrative Galaxy instance",
+      "url": "https://example.org/edc/runtime/",
+      "version": "example-version"
+    },
+    {
+      "@id": "https://example.org/edc/results/reversed.txt",
+      "@type": "File",
+      "name": "reversed.txt",
+      "url": "https://example.org/edc/results/reversed.txt",
+      "encodingFormat": "text/plain",
+      "exampleOfWork": {
+        "@id": "#output-text"
+      }
+    },
+    {
+      "@id": "#execution",
+      "@type": "CreateAction",
+      "name": "Illustrative execution attempt",
+      "identifier": "job-001",
+      "instrument": {
+        "@id": "https://example.org/edc/workflow.ga"
+      },
+      "object": [
+        {
+          "@id": "https://example.org/edc/data/example.txt"
+        },
+        {
+          "@id": "#value-mode"
+        }
+      ],
+      "startTime": "2026-12-13T10:01:00Z",
+      "endTime": "2026-12-13T10:02:00Z",
+      "actionStatus": {
+        "@id": "https://schema.org/CompletedActionStatus"
+      },
+      "edc:runtimeEnvironment": {
+        "@id": "#runtime"
+      },
+      "result": [
+        {
+          "@id": "https://example.org/edc/results/reversed.txt"
+        }
+      ]
+    }
+  ]
+}
