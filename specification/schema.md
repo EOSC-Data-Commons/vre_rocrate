@@ -50,6 +50,8 @@ classDiagram
     File --> License : license
 ```
 
+The model distinguishes an **execution request**, which declares an intended tool, target and bound inputs, from a **run record**, which captures an actual execution attempt. See [Execution requests and environments](./execution-environment.md) and [Execution provenance](./provenance.md).
+
 ## Entity dictionary
 
 | Entity | Type(s) | Properties (range and cardinality) |
@@ -74,7 +76,19 @@ A service is contextual, not a file data entity: it remains linked by `mainEntit
 
 ## Input parameters and bindings
 
-Tool inputs are defined as `FormalParameter` entities and linked to supplied `File` or `PropertyValue` entities through `exampleOfWork`. Parameter definitions, value binding, validation, and handling of required and optional inputs are specified in [Input Parameters and Bindings](./inputs.md).
+Tool inputs are defined as `FormalParameter` entities and linked to supplied `File` or `PropertyValue` entities through `exampleOfWork`. Parameter definitions, value binding, validation, and handling of required and optional inputs are specified in [Input parameters and bindings](./inputs.md).
+
+## Execution requests and environments
+
+The root Dataset MUST reference one selected tool through `mainEntity`. The intended adapter and execution target are described through the Tool's `programmingLanguage` and `runtimePlatform` properties, respectively, or resolved using authorised Dispatcher defaults. Tool-specific configuration MAY be linked through `edc:toolMetadata`. These properties describe the **requested** execution, not the environment observed during a run.
+
+Tool identification, request construction, adapter selection, target validation, and the limits of the environment model are specified in [Execution requests and environments](./execution-environment.md).
+
+## Execution provenance
+
+A run RO-Crate MUST identify the original request through the root Dataset's `isBasedOn` and record the actual execution attempt as an `Execution` action in `mentions`. Its `instrument`, `object`, and `result` relationships capture the tool and observed inputs and outputs. `edc:runtimeEnvironment`, `containerImage`, and `environment` describe the actual runtime when known, rather than the intended target from the request.
+
+Run construction, status and time capture, input/output provenance, and validation are specified in [Execution provenance](./provenance.md).
 
 ## JSON-LD context
 
@@ -93,6 +107,12 @@ Use the base context, run vocabulary when needed, and project extensions. The na
 }
 ```
 
-`edc:toolMetadata` links a tool to opaque configuration (`edc:rawMetadata`, a JSON literal). `edc:runtimeEnvironment` links an action to the actual runtime. 
+`edc:toolMetadata` links a tool to opaque configuration (`edc:rawMetadata`, a JSON literal). `edc:runtimeEnvironment` links an action to the actual runtime.
 
 `additionalType` tokens such as `file` and `string`, `ComputerLanguage.identifier` for adapter selection and `runtimePlatform` as a URL literal are retained compatibility conventions. Declare a versioned project profile on the root only once published; the descriptor continues to declare RO-Crate 1.1.
+
+## Related specifications
+
+- [Input parameters and bindings](./inputs.md)
+- [Execution requests and environments](./execution-environment.md)
+- [Execution provenance](./provenance.md)
