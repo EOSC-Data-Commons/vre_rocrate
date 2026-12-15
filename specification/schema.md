@@ -72,6 +72,10 @@ classDiagram
 
 A service is contextual, not a file data entity: it remains linked by `mainEntity` but SHOULD NOT appear in `hasPart`. This deliberately corrects the legacy aggregation convention. `File` aliases MediaObject in RO-Crate. A physical file MUST have a relative crate path; an external file MAY have an absolute URI. Source datasets may identify only the known selected members, not an exhaustive inventory.
 
+## Input parameters and bindings
+
+Tool inputs are defined as `FormalParameter` entities and linked to supplied `File` or `PropertyValue` entities through `exampleOfWork`. Parameter definitions, value binding, validation, and handling of required and optional inputs are specified in [Input Parameters and Bindings](./inputs.md).
+
 ## JSON-LD context
 
 Use the base context, run vocabulary when needed, and project extensions. The namespace below is illustrative and MUST be replaced with an approved persistent namespace before deployment.
